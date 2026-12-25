@@ -1,0 +1,457 @@
+@font-face {
+  font-family: Hotellia;
+  src: url(assets/hotellia-serif.woff2);
+  font-display: swap;
+}
+.hotellia,
+.hfoot {
+  line-height: 1.22;
+}
+.hhead {
+  position: fixed;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 15px 20px;
+  z-index: 9;
+  background: linear-gradient(#271609b8, transparent);
+}
+.hhead > a {
+  margin-right: auto;
+  gap: 7px;
+}
+.hhead > a img:first-child {
+  width: 28px;
+}
+.hhead > a img:last-child {
+  width: 110px;
+}
+.hhead > button,
+.hpill {
+  display: inline-flex;
+  border-radius: 40px;
+  min-width: 35px;
+  height: 35px;
+  background: var(--paper);
+  color: var(--brown);
+  font-size: 12px;
+  font-weight: 500;
+  align-items: center;
+  justify-content: center;
+}
+.hhead > button:last-of-type,
+.hpill {
+  padding: 0 14px;
+}
+.hhead button:hover,
+.hpill:hover {
+  background: var(--gold);
+  color: white;
+}
+.hmenu {
+  position: absolute;
+  right: 20px;
+  top: 62px;
+  width: min(350px, 90vw);
+  max-height: 75svh;
+  overflow: auto;
+  padding: 18px 28px;
+  display: grid;
+  background: var(--paper);
+  box-shadow: 0 12px 50px #422c2122;
+  animation: drop 0.35s both;
+}
+.hmenu > * {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid #8b7d7244;
+  font: 22px Hotellia;
+}
+.hmenu a:hover {
+  color: var(--gold);
+}
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+.hcover {
+  height: 100svh;
+  min-height: 480px;
+  position: relative;
+  overflow: hidden;
+  background: #655140;
+  color: #fff;
+  display: flex;
+  align-items: end;
+}
+.hcover > img,
+.hcover:after {
+  position: absolute;
+  inset: 0;
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+}
+.hcover:after {
+  content: "";
+  background: linear-gradient(
+    #41210c26,
+    transparent 32%,
+    #25120210 49%,
+    #210f0378
+  );
+}
+.hcover > div {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding-bottom: 2.6vh;
+  animation: drop 0.85s both;
+}
+.hsub {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px 1.6vw;
+  font-weight: 550;
+  letter-spacing: -0.04em;
+  font-size: 18px;
+}
+.hotellia h1,
+.jumbo {
+  margin: 0;
+  display: block;
+  width: 100%;
+  font-family: Hotellia, serif;
+  letter-spacing: normal;
+}
+.ticker,
+.ticker > div {
+  display: flex;
+  align-items: center;
+}
+.ticker {
+  height: 184px;
+  overflow: hidden;
+}
+.ticker > div {
+  flex: none;
+  animation: loop 48s linear infinite;
+}
+.ticker span {
+  width: 260px;
+  text-align: center;
+  font-size: 14px;
+}
+.ticker em {
+  display: block;
+  font: italic 16px Hotellia;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.ticker img,
+.hnote a img:last-child {
+  width: 137px;
+  filter: brightness(0) sepia(0.6) invert(0.29);
+}
+@keyframes loop {
+  to {
+    transform: translateX(-100%);
+  }
+}
+.hblock,
+.hnote,
+.hfoot > div {
+  width: min(1150px, calc(100% - 40px));
+  margin: auto;
+}
+.hblock,
+.hnote {
+  margin-bottom: 128px;
+  scroll-margin-top: 75px;
+  transition:
+    opacity 0.6s,
+    translate 0.6s;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hblock:not(.shown),
+  .hnote:not(.shown) {
+    opacity: 0;
+    translate: 0 20px;
+  }
+}
+.hblock:first-of-type {
+  margin-top: 64px;
+}
+.ticker + .hblock {
+  margin-top: 64px;
+}
+.hblock h2,
+.hotellia strong,
+.hfoot strong {
+  font:
+    400 40px/1.2 Hotellia,
+    serif;
+  text-transform: uppercase;
+  text-align: center;
+  letter-spacing: -0.035em;
+  margin: 0;
+}
+.hblock > p {
+  max-width: 690px;
+  margin: 10px auto 64px;
+  text-align: center;
+  color: var(--ink);
+}
+.hotellia strong,
+.hfoot strong {
+  font-size: 20px;
+  letter-spacing: normal;
+  display: block;
+  margin-bottom: 8px;
+  text-align: inherit;
+}
+.hgrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.dine {
+  position: relative;
+  display: flex;
+  align-items: end;
+  background: white;
+  aspect-ratio: 1/1;
+  color: white;
+  isolation: isolate;
+  overflow: hidden;
+}
+.dine img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+  transition: transform 0.7s;
+}
+.dine:hover img {
+  transform: scale(1.05);
+}
+.dine div {
+  padding: 68px 20px 20px;
+  width: 100%;
+  background: linear-gradient(transparent, #271609aa);
+  font-size: 14px;
+}
+.hrow,
+.hexplore {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr 1fr;
+  padding: 20px;
+  background: white;
+  margin-bottom: 10px;
+  width: 100%;
+  text-align: left;
+  align-items: start;
+  gap: 26px;
+}
+.hrow img {
+  width: min(300px, 100%);
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+.hrow {
+  position: sticky;
+  top: 68px;
+}
+.hrow:hover,
+.hroom:hover,
+.hexplore:hover {
+  background: #f2edeb;
+}
+.hroom,
+.hnote,
+.hreview,
+.hotellia details {
+  background: #fff;
+}
+.hroom img {
+  aspect-ratio: 1.45;
+  object-fit: cover;
+  width: 100%;
+}
+.hroom div {
+  padding: 32px;
+  min-height: 150px;
+  font-size: 14px;
+}
+.hpill {
+  background: var(--brown);
+  color: white;
+  width: fit-content;
+}
+.hexplore {
+  grid-template-columns: 1fr 30%;
+  margin-bottom: 20px;
+}
+.hexplore img {
+  width: 100%;
+  aspect-ratio: 1.5;
+  object-fit: cover;
+}
+.hexplore > div {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  max-width: 460px;
+  align-items: start;
+}
+.hexplore .hpill {
+  margin-top: auto;
+}
+.hreview {
+  display: grid;
+  place-content: center;
+  text-align: center;
+  height: 500px;
+}
+.hreview strong {
+  font-size: 28px;
+}
+.hnote {
+  padding: 64px;
+}
+.hnote a {
+  justify-content: center;
+}
+.hnote > div {
+  max-width: 600px;
+  margin: 120px auto 220px;
+  line-height: 1.5;
+}
+.hnote em {
+  display: block;
+  text-align: right;
+  font: italic 32px Elmer;
+}
+.hotellia details {
+  border-bottom: 1px solid #f2edeb;
+  padding: 12px;
+}
+.hotellia summary {
+  font: 16px Hotellia;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+}
+.hotellia summary::-webkit-details-marker {
+  display: none;
+}
+.hotellia details[open] svg {
+  rotate: 45deg;
+}
+.hotellia details p {
+  margin: 20px 0 10px;
+  max-width: 62ch;
+}
+#fragen {
+  margin-bottom: 64px;
+}
+.hfoot {
+  background: var(--brown);
+  color: var(--paper);
+  padding: 64px 1.5% 2vw;
+}
+.hfoot > div {
+  display: grid;
+  grid-template-columns: 1fr 180px 180px;
+  margin-bottom: 80px;
+}
+.hfoot strong {
+  max-width: 450px;
+}
+.hfoot > div div {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  font-size: 14px;
+}
+.hfoot button {
+  text-align: left;
+}
+@media (max-width: 740px) {
+  .hcover {
+    height: 80svh;
+  }
+  .hcover > div {
+    padding-bottom: 45px;
+  }
+  .hsub {
+    padding-bottom: 14px;
+  }
+  .hsub span:first-child {
+    max-width: 57%;
+  }
+  .hblock,
+  .hnote {
+    margin-bottom: 70px;
+  }
+  .ticker + .hblock {
+    margin-top: 64px;
+  }
+  .hblock h2 {
+    font-size: 26px;
+  }
+  .hgrid,
+  .hrow,
+  .hexplore,
+  .hfoot > div {
+    grid-template-columns: 1fr;
+  }
+  .hrow {
+    position: static;
+  }
+  .hrow img {
+    width: 100%;
+  }
+  .dine {
+    background: #fff;
+    color: var(--brown);
+    display: grid;
+    aspect-ratio: auto;
+    padding: 32px 20px 20px;
+    gap: 30px;
+  }
+  .dine img {
+    position: static;
+    aspect-ratio: 0.92;
+    width: 80%;
+    margin: auto;
+    z-index: 0;
+  }
+  .dine div {
+    background: none;
+    padding: 0;
+  }
+  .hexplore .hpill {
+    margin-top: 22px;
+  }
+  .hnote {
+    padding: 28px;
+  }
+  .hnote > div {
+    margin: 64px auto;
+  }
+  .hfoot > div {
+    gap: 34px;
+  }
+  .hreview {
+    height: 320px;
+  }
+}

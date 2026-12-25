@@ -1,0 +1,27 @@
+:root {
+  --green: #655140;
+  --paper: #f4f1ec;
+  --brown: #655140;
+  --gold: #bba14f;
+  --taupe: #8b7d72;
+  --ink: #313131;
+}
+.booking {
+  display: none;
+}
+dialog .notice {
+  background: #f2edeb;
+}
+dialog .cta:hover {
+  background: var(--taupe);
+}
+dialog small {
+  color: var(--brown);
+}
+dialog input,
+dialog select {
+  border-color: var(--taupe);
+}
+body {
+  margin: 0;
+}
